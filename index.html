@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recipe book</title>
-<meta name="claude:search" content="A personal recipe book website built from one Markdown file. Each recipe gets its own page with ingredients to tick off, numbered steps and a run log of past attempts, and a switch to a simple view with only the current recipe. A searchable menu finds recipes by name, ingredient or any word. White and cobalt enamelware look with a drawn pan for every recipe. Also: cookbook, recipe log, cooking journal.">
+<meta name="claude:search" content="A personal recipe book website built from one Markdown file. Each recipe gets its own page with ingredients to tick off and numbered steps, and can be read in English or Spanish. A searchable menu finds recipes by name, ingredient or any word. White and cobalt enamelware look with a drawn pan for every recipe. Also: cookbook, recetario.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Figtree:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1430);--ink:light-dark(#141a3a,#eef0fb);--soft:light-dark(#555d80,#b3bbdd);--line:light-dark(#d5daee,#2c3664);--blue:light-dark(#1f3fae,#2946b8);--link:light-dark(#1f3fae,#a9bcff);--red:light-dark(#c9301c,#ff8a75);--log:light-dark(#ffe9a8,#3a3212)}
@@ -11,7 +11,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
 a{color:var(--link)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-button,.file{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
@@ -27,17 +27,16 @@ nav h2{font-size:28px}
 #list b{display:block;line-height:1.25;font-weight:600}
 #list small{display:block;font-size:14px;line-height:1.35;color:var(--soft);margin-top:3px}
 #list a[aria-current] small{color:#dfe6ff}
-nav footer{margin-top:auto;padding-top:16px;font-size:14px;color:var(--soft)}nav footer p{margin:8px 0 0}
-.file:focus-within{outline:3px solid var(--red)}.file input{position:absolute;opacity:0;width:1px;height:1px}
+#lang{display:flex;gap:8px}#lang button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 @media(max-width:699px){#app{display:block}nav{position:static;height:auto;min-height:100vh;border:0}.open nav{display:none}body:not(.open) main{display:none}nav h2{font-size:38px}#list a{grid-template-columns:76px 1fr}#list a[aria-current]{background:none;color:var(--ink)}#list a[aria-current] small{color:var(--soft)}}
 </style>
 <div id="app">
 <nav aria-label="Recipes">
-<h2>Recipe book</h2>
+<h2 id="book">Recipe book</h2>
+<div id="lang" role="group" aria-label="Language / Idioma" hidden><button type="button" id="l-es" lang="es">Español</button><button type="button" id="l-en" lang="en">English</button></div>
 <input id="q" type="search" placeholder="Search name or ingredient" aria-label="Search recipes" autocomplete="off">
 <p id="count" role="status">Loading recipes…</p>
 <ul id="list"></ul>
-<footer><label class="file">Open another .md file<input id="file" type="file" accept=".md,.markdown,.txt"></label><p id="src"></p></footer>
 </nav>
 <style>
 #hero{background:var(--blue);color:#fff;padding:20px clamp(16px,4vw,56px) clamp(24px,4vw,48px)}
@@ -55,8 +54,6 @@ ol li::before{content:counter(n);font:700 24px/1.1 Gabarito,sans-serif;color:var
 .note{border-top:1px solid var(--line);padding-top:14px;margin:20px 0 0}
 .log{background:var(--log);padding:clamp(24px,4vw,44px) clamp(16px,4vw,56px)}.log ul{margin:0;padding-left:20px;max-width:68ch}.log li{margin:8px 0}
 #pager{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding:24px clamp(16px,4vw,56px) 40px}#pager a{min-height:44px;font-weight:600}
-#mode{display:inline-flex;margin-top:22px;border:2px solid #fff;border-radius:24px;overflow:hidden}#mode button{border:0;border-radius:0;color:#fff;min-height:44px}#mode button[aria-pressed=true]{background:#fff;color:#1f3fae}#mode button:focus-visible{outline-offset:-5px;outline-color:currentColor}
-.simple #hero{padding-block:16px 24px}.simple #hero>div{grid-template-columns:minmax(0,1fr)}.simple #hero h1{font-size:clamp(28px,3.6vw,40px)}.simple .cols{font-size:19px}
 @media(max-width:699px){#back{display:inline-flex}}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#hero>div{grid-template-columns:minmax(0,1fr)}#hero svg{max-width:240px;order:-1}}
@@ -69,16 +66,19 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');
-const RESERVED=/^(settings|sidebar|customize|upgrade|downloads|comment-.*|main|list|q)$/;
-let recipes=[],ticks={},own=null,simple=/[?&]simple\b/.test(location.search);
-try{if(!simple)simple=localStorage.getItem('recipe-view')==='simple'}catch(e){}
+const RESERVED=/^(settings|sidebar|customize|upgrade|downloads|comment-.*|main|list|q|book|lang)$/;
+const T={
+  en:{book:'Recipe book',find:'Search name or ingredient',all:'All recipes',prev:'Previous',next:'Next',clear:'Clear ticks',none:'Nothing matches. Try a single ingredient.',n:k=>`${k} recipe${k>1?'s':''}`,m:(k,n)=>`${k} of ${n} recipes match`},
+  es:{book:'Recetario',find:'Buscar por nombre o ingrediente',all:'Todas las recetas',prev:'Anterior',next:'Siguiente',clear:'Borrar marcas',none:'No hay resultados. Probá con un solo ingrediente.',n:k=>`${k} receta${k>1?'s':''}`,m:(k,n)=>`${k} de ${n} recetas coinciden`}};
+const ING=/^ingredient/i,LOG=/\blog\b|^bit[aá]cora/i;
+const books={};let lang='en',recipes=[],ticks={};
 try{ticks=JSON.parse(localStorage.getItem('recipe-ticks'))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('recipe-ticks',JSON.stringify(ticks))}catch(e){}};
 
 // Markdown -> recipes. Each "## Title" is a recipe; a bold line on its own or "### Heading" starts a section.
 function parse(md){
   const parts=md.replace(/\r/g,'').split(/^## +/m),status=[];
-  for(const l of parts[0].split('\n')){const c=l.split('|').map(x=>x.trim());if(c.length>=4&&!/^:?-+/.test(c[1])&&c[1]!=='Recipe')status.push([fold(c[1]),c[2]])}
+  for(const l of parts[0].split('\n')){const c=l.split('|').map(x=>x.trim());if(c.length>=4&&!/^:?-+/.test(c[1])&&!/^(recipe|receta)$/i.test(c[1]))status.push([fold(c[1]),c[2]])}
   const used={};
   return parts.slice(1).map(p=>{
     const [head,...lines]=p.split('\n'),title=head.trim();
@@ -96,13 +96,15 @@ function parse(md){
       if(last){last.t+=' '+l;continue}
       last={k:'p',t:l};(sec?sec.items:r.intro).push(last);
     }
-    r.ing=r.secs.filter(s=>/ingredient/i.test(s.h)).flatMap(s=>s.items.map(i=>i.t));
+    r.ing=r.secs.filter(s=>ING.test(s.h)).flatMap(s=>s.items.map(i=>i.t));
     return r;
   });
 }
 
 // A pan drawn from the ingredient list.
+// Both language files list the recipes in the same order, so Spanish pages reuse the English list.
 function pan(r){
+  if(lang==='es')r=books.en?.[recipes.indexOf(r)]||r;
   const t=r.ing.filter(x=>!/optional/i.test(x)).map(fold).join('\n'),has=x=>x.test(t),it=[];
   const add=(n,s)=>{for(let i=0;i<n;i++)it.push(s)};
   const egg='<path d="M-24 2C-26-16-8-25 6-22 22-20 28-6 23 8 18 24-2 25-13 20-21 17-23 12-24 2Z" fill="#fff"/><circle r="10" fill="#ffb400"/><circle cx="-3" cy="-3" r="3" fill="#ffe08a"/>';
@@ -131,7 +133,7 @@ function section(s,r){
     const k=s.items[i].k,g=[];
     while(i<s.items.length&&s.items[i].k===k)g.push(s.items[i++].t);
     if(k==='p')out+=g.map(t=>`<p class="note">${inline(t)}</p>`).join('');
-    else if(/ingredient/i.test(s.h))out+=`<ul class="tick">${g.map((t,j)=>{const key=r.slug+'|'+s.h+'|'+t;return `<li><label><input type="checkbox" data-k="${esc(key)}"${ticks[key]?' checked':''}><span>${inline(t)}</span></label></li>`}).join('')}</ul>`;
+    else if(ING.test(s.h))out+=`<ul class="tick">${g.map((t,j)=>{const key=r.slug+'|'+s.h+'|'+t;return `<li><label><input type="checkbox" data-k="${esc(key)}"${ticks[key]?' checked':''}><span>${inline(t)}</span></label></li>`}).join('')}</ul>`;
     else out+=`<${k}>${g.map(t=>`<li><span>${inline(t)}</span></li>`).join('')}</${k}>`;
   }
   return `<section><h3>${inline(s.h)}</h3>${out}</section>`;
@@ -142,7 +144,7 @@ const current=()=>recipes.find(r=>r.slug===location.hash.slice(1));
 
 function menu(){
   const h=hits(),w=fold($('q').value).trim().split(/\s+/).filter(Boolean),c=current()||recipes[0];
-  $('count').textContent=!recipes.length?'No recipes found. Each one needs a "## Title" line.':w.length?(h.length?`${h.length} of ${recipes.length} recipes match`:'Nothing matches. Try a single ingredient.'):`${recipes.length} recipe${recipes.length>1?'s':''}`;
+  $('count').textContent=w.length?(h.length?T[lang].m(h.length,recipes.length):T[lang].none):T[lang].n(recipes.length);
   $('list').innerHTML=h.map(r=>{
     const f=w.length&&!w.every(x=>fold(r.title).includes(x))&&r.ing.find(t=>w.some(x=>fold(t).includes(x)));
     return `<li><a href="#${r.slug}"${r===c?' aria-current="page"':''}>${pan(r)}<span><b>${esc(r.title)}</b><small>${esc(f||r.status)}</small></span></a></li>`}).join('');
@@ -153,41 +155,50 @@ function show(move){
   document.body.classList.toggle('open',!!picked);
   menu();
   if(!r){$('main').innerHTML='';return}
-  const ing=r.secs.filter(s=>/ingredient/i.test(s.h)),log=r.secs.filter(s=>/\blog\b/i.test(s.h)),rest=r.secs.filter(s=>!ing.includes(s)&&!log.includes(s));
-  const steps=rest.filter(s=>/^(method|steps|instructions|preparation)/i.test(s.h));
-  const lean=simple&&steps.length>0,main=lean?steps:rest,yields=(r.intro[0]?.t.match(/^(serves|makes)[^.]*\./i)||[])[0];
-  const intro=lean?(yields?[{t:yields}]:[]):r.intro;
-  document.body.classList.toggle('simple',lean);
+  const ing=r.secs.filter(s=>ING.test(s.h)),log=r.secs.filter(s=>LOG.test(s.h)),rest=r.secs.filter(s=>!ing.includes(s)&&!log.includes(s));
   const i=recipes.indexOf(r),p=recipes[i-1],n=recipes[i+1];
-  $('main').innerHTML=`<header id="hero"><a id="back" href="#">All recipes</a><div><div><h1>${esc(r.title)}</h1>${intro.map(x=>`<p>${inline(x.t)}</p>`).join('')}${r.status&&!lean?`<p><strong>${esc(r.status)}</strong></p>`:''}${steps.length?`<div id="mode" role="group" aria-label="View"><button type="button" id="v-simple" aria-pressed="${lean}">Just the recipe</button><button type="button" id="v-full" aria-pressed="${!lean}">Full notes</button></div>`:''}</div>${lean?'':pan(r)}</div></header>
-<div class="cols"><div>${ing.map(s=>section(s,r)).join('')}${ing.length?'<button id="clear" type="button">Clear ticks</button>':''}</div><div>${main.map(s=>section(s,r)).join('')}</div></div>
-${log.length&&!lean?`<div class="log">${log.map(s=>section(s,r)).join('')}</div>`:''}
-<div id="pager">${p?`<a href="#${p.slug}">Previous: ${esc(p.title)}</a>`:'<span></span>'}${n?`<a href="#${n.slug}">Next: ${esc(n.title)}</a>`:''}</div>`;
+  $('main').innerHTML=`<header id="hero"><a id="back" href="#">${T[lang].all}</a><div><div><h1>${esc(r.title)}</h1>${r.intro.map(x=>`<p>${inline(x.t)}</p>`).join('')}${r.status?`<p><strong>${esc(r.status)}</strong></p>`:''}</div>${pan(r)}</div></header>
+<div class="cols"><div>${ing.map(s=>section(s,r)).join('')}${ing.length?'<button id="clear" type="button">'+T[lang].clear+'</button>':''}</div><div>${rest.map(s=>section(s,r)).join('')}</div></div>
+${log.length?`<div class="log">${log.map(s=>section(s,r)).join('')}</div>`:''}
+<div id="pager">${p?`<a href="#${p.slug}">${T[lang].prev}: ${esc(p.title)}</a>`:'<span></span>'}${n?`<a href="#${n.slug}">${T[lang].next}: ${esc(n.title)}</a>`:''}</div>`;
   if(move){scrollTo(0,0);if(picked)$('main').focus({preventScroll:true})}
 }
 
-function load(md,label){recipes=parse(md);$('src').textContent=label;show()}
+function setLang(l){
+  lang=l;recipes=books[l];document.documentElement.lang=l;document.title=$('book').textContent=T[l].book;
+  $('q').placeholder=T[l].find;$('q').setAttribute('aria-label',T[l].find);
+  for(const x of['es','en'])$('l-'+x).setAttribute('aria-pressed',x===l);
+}
+// A link to a recipe opens in the language it was written for.
+function follow(){const h=location.hash.slice(1),o=lang==='en'?'es':'en';if(h&&!current()&&books[o]?.some(r=>r.slug===h))setLang(o)}
+for(const l of['es','en'])$('l-'+l).addEventListener('click',()=>{
+  if(l===lang)return;
+  const i=recipes.indexOf(current()),to=books[l][i];setLang(l);$('q').value='';
+  try{localStorage.setItem('recipe-lang',l)}catch(e){}
+  if(to)location.hash=to.slug;else show();
+});
 
 $('main').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)ticks[k]=1;else delete ticks[k];save()});
 $('main').addEventListener('click',e=>{
   if(e.target.id==='clear'){document.querySelectorAll('.tick input').forEach(x=>{x.checked=false;delete ticks[x.dataset.k]});save()}
-  if(/^v-(simple|full)$/.test(e.target.id)){const id=e.target.id;simple=id==='v-simple';try{localStorage.setItem('recipe-view',simple?'simple':'full')}catch(x){}show();$(id).focus({preventScroll:true})}
   if(e.target.id==='back'){e.preventDefault();location.hash=''}
 });
 $('q').addEventListener('input',menu);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const h=hits()[0];if(h)location.hash=h.slug}});
-$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;own={md:await f.text(),name:f.name};$('q').value='';load(own.md,`Showing ${own.name}, for this visit only.`);if(location.hash)location.hash='';e.target.value=''});
-addEventListener('hashchange',()=>show(true));
-addEventListener('claude:export',e=>e.detail.setRows('#list',recipes.map(r=>({Recipe:r.title,Status:r.status,Ingredients:r.ing.join('; '),Rest:r.secs.filter(s=>!/ingredient/i.test(s.h)).map(s=>s.h+': '+s.items.map(i=>i.t).join(' ')).join(' ')}))));
+addEventListener('hashchange',()=>{follow();show(true)});
+addEventListener('claude:export',e=>e.detail.setRows('#list',recipes.map(r=>({Recipe:r.title,Status:r.status,Ingredients:r.ing.join('; '),Rest:r.secs.filter(s=>!ING.test(s.h)).map(s=>s.h+': '+s.items.map(i=>i.t).join(' ')).join(' ')}))));
 
 async function start(d){
-  d=d||{};if(d.q)$('q').value=d.q;own=d.own||null;
-  if(own)return load(own.md,`Showing ${own.name}, for this visit only.`);
-  try{const res=await fetch('recipe-book.md');if(!res.ok)throw 0;load(await res.text(),'Reading recipe-book.md')}
-  catch(e){$('count').textContent='The recipe file did not load. Reload the page, or open your .md file below.'}
+  if(d?.q)$('q').value=d.q;
+  await Promise.all([['en','recipe-book.md'],['es','recetas.md']].map(async([l,f])=>{try{const x=await fetch(f,{cache:'no-cache'});if(x.ok){const b=parse(await x.text());if(b.length)books[l]=b}}catch(e){}}));
+  const have=Object.keys(books);
+  if(!have.length){$('count').textContent='The recipes did not load. Try reloading the page.';return}
+  let want=null;try{want=localStorage.getItem('recipe-lang')}catch(e){}
+  want=want||(/^es/i.test(navigator.language)?'es':'en');
+  $('lang').hidden=have.length<2;setLang(books[want]?want:have[0]);follow();show();
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({q:$('q').value,own}));
+hot?.snapshot?.(()=>({q:$('q').value}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script>

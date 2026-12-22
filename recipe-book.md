@@ -1,18 +1,8 @@
 # Recipe book
 
-One entry per recipe. Ingredients and Method always hold the current version; everything after them is notes.
-
-| Recipe | Status |
-|---|---|
-| Migas with Serrano and queso fresco | Planned, no review yet (Dec 22, 2026) |
-| Moqueca de peixe | Cooked once, updated for run 2 |
-| Red lentil harissa balls | Drafted, no review yet |
-
----
-
 ## Migas with Serrano and queso fresco
 
-Serves 2. Usual version uses chorizo; this one uses up Serrano.
+Serves 2.
 
 **Ingredients**
 
@@ -36,33 +26,11 @@ Serves 2. Usual version uses chorizo; this one uses up Serrano.
 6. Clear gaps in the bread, oil them and fry the eggs there.
 7. Plate with the tomatoes, raw Serrano and queso fresco. Don't add salt.
 
-**Why it works**
-
-- Paprika scorches in seconds and turns bitter, so the spices go in after the bread has toasted.
-- Tomatoes release water when they burst. Searing them on their own keeps the bread crisp.
-- Olive oil and garlic replace flavor that chorizo would have given.
-- Dampening the bread gives crisp edges and a tender center.
-
-**Nutrition**
-
-Per plate (estimate): ~475 kcal, 27 g protein, 32 g fat, 20 g carbs, 1,200 mg sodium. The tomatoes add very little.
-
-**Original version**
-
-1. Bloom paprika and Espelette in neutral oil.
-2. Fry the ciabatta in that oil.
-3. Fry the eggs in gaps between the bread.
-4. Plate with the Serrano and queso fresco.
-
-**Run log**
-
-- Run 1: no review yet
-
 ---
 
 ## Moqueca de peixe (Costa Rica kitchen)
 
-Serves 2. Good weeknight dinner.
+Serves 2.
 
 **Ingredients**
 
@@ -87,20 +55,6 @@ Serves 2. Good weeknight dinner.
 4. Lay the fish on top without stirring. Pour the water around the edges, cover, and steam on medium-low about 8 minutes, until almost cooked through.
 5. Off the heat, pour in the coconut milk and tilt the pot to spread it. Cover 3 minutes and don't let it boil. Check that the fish is opaque at the bone before serving.
 6. Add lime and cilantro. Taste for salt. Optional: a small raw dendê drizzle.
-
-**Why it works**
-
-- Steaming the mackerel instead of frying it keeps the flavor mild.
-- Coconut milk can split if it boils, so it goes in off the heat.
-
-**Nutrition**
-
-Per serving (estimate, without rice): ~480 kcal, 23 g protein, 39 g fat. That estimate appears to assume 100 ml coconut milk in total; with 200 ml, expect roughly 100 kcal more.
-
-**Run log**
-
-- Run 1 (Nov 2026): Fish was tasty and not fishy. Forgot to salt properly and forgot the lime. Milder than the one remembered from Rio.
-- For run 2: add the hot pepper, salt properly, don't skip the lime. Could also try 1.5 tbsp dendê.
 
 ---
 
@@ -140,21 +94,3 @@ Serves 4, about 20 balls.
 5. Heat the oven to 220 °C. Roll 30 g balls with damp hands and brush with some of the oil.
 6. Roast about 20 minutes, turning once.
 7. Mix the glaze with the remaining oil, brush it on, and roast 5 more minutes. Finish with the remaining herbs.
-
-**Why it works**
-
-- Lentil starch sets as it cools, and that holds the balls together. Extra water stops it from setting.
-- The honey in the glaze burns quickly at 220 °C, so it goes on for the last minutes only.
-
-**Fixes**
-
-- Too soft: add breadcrumbs.
-- Cracking: add a splash of water or the egg.
-
-**Nutrition**
-
-Per portion (estimate): ~410 kcal, 16 g protein, 53 g carbs (7 g fiber), 15 g fat.
-
-**Run log**
-
-- Run 1: no review yet
