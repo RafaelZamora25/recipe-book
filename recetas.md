@@ -38,7 +38,7 @@ Para 2 personas.
 - 1 cda de aceite de dendê
 - ½ cebolla, en aros
 - 1 chile dulce, en aros
-- ¼ de chile panameño, sin semillas y finamente picado; hasta ½ si se quiere más picante
+- Chile picante fresco, sin semillas y finamente picado: ¼ de panameño o 1 jalapeño, o más al gusto
 - 2 dientes de ajo, picados
 - 1 tomate, en rodajas
 - ¼ taza de agua
@@ -50,7 +50,7 @@ Para 2 personas.
 **Preparación**
 
 1. Secar el pescado y salarlo generosamente. Dejarlo reposar 20 minutos.
-2. Sofreír la cebolla, el chile dulce y el chile panameño en el dendê a fuego medio, unos 8 minutos, hasta que estén suaves.
+2. Sofreír la cebolla, el chile dulce y el chile picante en el dendê a fuego medio, unos 8 minutos, hasta que estén suaves.
 3. Agregar el ajo por 1 minuto y luego el tomate. Probar y ajustar la sal.
 4. Acomodar el pescado encima, sin revolver. Verter el agua por los bordes, tapar y cocinar al vapor a fuego medio-bajo unos 8 minutos, hasta que esté casi cocido.
 5. Fuera del fuego, agregar la leche de coco e inclinar la olla para repartirla. Tapar 3 minutos, sin dejar que hierva. Antes de servir, revisar que el pescado esté opaco junto al hueso.

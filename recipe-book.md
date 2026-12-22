@@ -38,7 +38,7 @@ Serves 2.
 - 1 tbsp dendê oil
 - ½ onion, in rings
 - 1 bell pepper, in rings
-- ¼ chile panameño (a habanero type), seeded and finely chopped; up to ½ for more heat
+- Fresh hot chile, seeded and finely chopped: ¼ panameño or 1 jalapeño, more to taste
 - 2 garlic cloves, minced
 - 1 tomato, in rounds
 - ¼ cup water
@@ -50,7 +50,7 @@ Serves 2.
 **Method**
 
 1. Pat the fish dry and salt it generously. Rest 20 minutes.
-2. Sauté onion, bell pepper and chile panameño in the dendê over medium heat, about 8 minutes, until soft.
+2. Sauté onion, bell pepper and hot chile in the dendê over medium heat, about 8 minutes, until soft.
 3. Add garlic for 1 minute, then the tomato. Taste and adjust salt.
 4. Lay the fish on top without stirring. Pour the water around the edges, cover, and steam on medium-low about 8 minutes, until almost cooked through.
 5. Off the heat, pour in the coconut milk and tilt the pot to spread it. Cover 3 minutes and don't let it boil. Check that the fish is opaque at the bone before serving.
