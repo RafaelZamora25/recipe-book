@@ -40,6 +40,7 @@ nav h2{font-size:28px}
 </nav>
 <style>
 #hero{background:var(--blue);color:#fff;padding:20px clamp(16px,4vw,56px) clamp(24px,4vw,48px)}
+#swap{display:none;float:right;border-color:#fff;color:#fff}
 #back{color:#fff;font-weight:600;min-height:44px;display:none;align-items:center}
 #hero>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;max-width:1000px}
 #hero h1{font-size:clamp(32px,4.6vw,52px)}#hero p{margin:14px 0 0;max-width:46ch}#hero svg{max-width:360px;justify-self:center}
@@ -54,7 +55,7 @@ ol li::before{content:counter(n);font:700 24px/1.1 Gabarito,sans-serif;color:var
 .note{border-top:1px solid var(--line);padding-top:14px;margin:20px 0 0}
 .log{background:var(--log);padding:clamp(24px,4vw,44px) clamp(16px,4vw,56px)}.log ul{margin:0;padding-left:20px;max-width:68ch}.log li{margin:8px 0}
 #pager{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding:24px clamp(16px,4vw,56px) 40px}#pager a{min-height:44px;font-weight:600}
-@media(max-width:699px){#back{display:inline-flex}}
+@media(max-width:699px){#back,#swap{display:inline-flex}}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#hero>div{grid-template-columns:minmax(0,1fr)}#hero svg{max-width:240px;order:-1}}
 </style>
@@ -157,7 +158,7 @@ function show(move){
   if(!r){$('main').innerHTML='';return}
   const ing=r.secs.filter(s=>ING.test(s.h)),log=r.secs.filter(s=>LOG.test(s.h)),rest=r.secs.filter(s=>!ing.includes(s)&&!log.includes(s));
   const i=recipes.indexOf(r),p=recipes[i-1],n=recipes[i+1];
-  $('main').innerHTML=`<header id="hero"><a id="back" href="#">${T[lang].all}</a><div><div><h1>${esc(r.title)}</h1>${r.intro.map(x=>`<p>${inline(x.t)}</p>`).join('')}${r.status?`<p><strong>${esc(r.status)}</strong></p>`:''}</div>${pan(r)}</div></header>
+  $('main').innerHTML=`<header id="hero">${books.en&&books.es?`<button type="button" id="swap" lang="${lang==='es'?'en':'es'}">${lang==='es'?'English':'Español'}</button>`:''}<a id="back" href="#">${T[lang].all}</a><div><div><h1>${esc(r.title)}</h1>${r.intro.map(x=>`<p>${inline(x.t)}</p>`).join('')}${r.status?`<p><strong>${esc(r.status)}</strong></p>`:''}</div>${pan(r)}</div></header>
 <div class="cols"><div>${ing.map(s=>section(s,r)).join('')}${ing.length?'<button id="clear" type="button">'+T[lang].clear+'</button>':''}</div><div>${rest.map(s=>section(s,r)).join('')}</div></div>
 ${log.length?`<div class="log">${log.map(s=>section(s,r)).join('')}</div>`:''}
 <div id="pager">${p?`<a href="#${p.slug}">${T[lang].prev}: ${esc(p.title)}</a>`:'<span></span>'}${n?`<a href="#${n.slug}">${T[lang].next}: ${esc(n.title)}</a>`:''}</div>`;
@@ -171,16 +172,18 @@ function setLang(l){
 }
 // A link to a recipe opens in the language it was written for.
 function follow(){const h=location.hash.slice(1),o=lang==='en'?'es':'en';if(h&&!current()&&books[o]?.some(r=>r.slug===h))setLang(o)}
-for(const l of['es','en'])$('l-'+l).addEventListener('click',()=>{
+function swap(l){
   if(l===lang)return;
   const i=recipes.indexOf(current()),to=books[l][i];setLang(l);$('q').value='';
   try{localStorage.setItem('recipe-lang',l)}catch(e){}
   if(to)location.hash=to.slug;else show();
-});
+}
+for(const l of['es','en'])$('l-'+l).addEventListener('click',()=>swap(l));
 
 $('main').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)ticks[k]=1;else delete ticks[k];save()});
 $('main').addEventListener('click',e=>{
   if(e.target.id==='clear'){document.querySelectorAll('.tick input').forEach(x=>{x.checked=false;delete ticks[x.dataset.k]});save()}
+  if(e.target.id==='swap')swap(lang==='es'?'en':'es');
   if(e.target.id==='back'){e.preventDefault();location.hash=''}
 });
 $('q').addEventListener('input',menu);
