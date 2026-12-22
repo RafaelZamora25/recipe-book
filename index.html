@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recipe book</title>
-<meta name="claude:search" content="A personal recipe book website built from one Markdown file. Each recipe gets its own page with ingredients to tick off and numbered steps, and can be read in English or Spanish. A searchable menu finds recipes by name, ingredient or any word. White and cobalt enamelware look with a drawn pan for every recipe. Also: cookbook, recetario.">
+<meta name="claude:search" content="A personal recipe book website built from one Markdown file. Each recipe gets its own page with ingredients to tick off and numbered steps, and can be read in English or Spanish. A front page shows every recipe as a drawn pan, and a searchable menu finds recipes by name, ingredient or any word. White and cobalt enamelware look with a drawn pan for every recipe. Also: cookbook, recetario.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Figtree:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1430);--ink:light-dark(#141a3a,#eef0fb);--soft:light-dark(#555d80,#b3bbdd);--line:light-dark(#d5daee,#2c3664);--blue:light-dark(#1f3fae,#2946b8);--link:light-dark(#1f3fae,#a9bcff);--red:light-dark(#c9301c,#ff8a75);--log:light-dark(#ffe9a8,#3a3212)}
@@ -28,14 +28,34 @@ nav h2{font-size:28px}
 #list small{display:block;font-size:14px;line-height:1.35;color:var(--soft);margin-top:3px}
 #list a[aria-current] small{color:#dfe6ff}
 #lang{display:flex;gap:8px}#lang button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-@media(max-width:699px){#app{display:block}nav{position:static;height:auto;min-height:100vh;border:0}.open nav{display:none}body:not(.open) main{display:none}nav h2{font-size:38px}#list a{grid-template-columns:76px 1fr}#list a[aria-current]{background:none;color:var(--ink)}#list a[aria-current] small{color:var(--soft)}}
+@media(max-width:699px){#app{display:block}nav{position:static;height:auto;min-height:100vh;border:0}.open nav{display:none}}
+#top{display:grid;gap:14px}#top h2 a{color:inherit;text-decoration:none}#tag{margin:0}.open #tag{display:none}
+/* Front page: the menu fills the screen, with the pans laid out on a yellow cloth */
+body:not(.open){--cloth:light-dark(#ffcf4a,#5a1a1c);--check:light-dark(#ffc02b,#6b2224);background:var(--cloth)}
+body:not(.open) #app{display:block}body:not(.open) main{display:none}
+body:not(.open) nav{position:static;height:auto;min-height:100vh;border:0;padding:0;gap:0;overflow:visible;background:repeating-linear-gradient(90deg,var(--check) 0 36px,transparent 36px 72px),repeating-linear-gradient(0deg,var(--check) 0 36px,transparent 36px 72px),var(--cloth)}
+body:not(.open) #top{background:var(--blue);color:#fff;padding:clamp(28px,5vw,64px) max(16px,calc((100vw - 1120px)/2));grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 24px}
+body:not(.open) #top h2{font-size:clamp(44px,8vw,84px)}
+body:not(.open) #tag,body:not(.open) #q,body:not(.open) #count{grid-column:1/-1}
+body:not(.open) #lang{grid-area:1/2}body:not(.open) #tag{font-size:19px}body:not(.open) #q{max-width:560px;height:54px;border-color:#fff;margin-top:10px}body:not(.open) #count{color:#dfe6ff}
+body:not(.open) #lang button{border-color:#fff;color:#fff}body:not(.open) #lang button[aria-pressed=true]{background:#fff;color:#1f3fae}
+body:not(.open) #list{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;padding:clamp(24px,4vw,56px) 16px 64px;width:100%;max-width:1152px;margin:0 auto}
+body:not(.open) #list li{flex:0 1 330px}
+body:not(.open) #list a{grid-template-columns:minmax(0,1fr);gap:0;padding:0;border-radius:24px;text-align:center}
+body:not(.open) #list a:hover{background:none}body:not(.open) #list svg{transition:transform .2s}body:not(.open) #list a:hover svg{transform:translateY(-6px) rotate(-3deg)}
+body:not(.open) #list a>span{background:var(--bg);border-radius:18px;padding:16px;margin-top:-6px;position:relative}
+body:not(.open) #list b{font:700 22px/1.15 Gabarito,system-ui,sans-serif;text-wrap:balance}body:not(.open) #list small{font-size:16px;margin-top:6px}
+@media(max-width:560px){body:not(.open) #top{grid-template-columns:minmax(0,1fr)}body:not(.open) #lang{grid-area:auto}body:not(.open) #list{gap:18px}body:not(.open) #list li{flex:1 1 100%}body:not(.open) #list a{grid-template-columns:132px minmax(0,1fr);align-items:center;text-align:left;background:var(--bg);padding:10px 14px 10px 8px;gap:12px}body:not(.open) #list a:hover{background:var(--bg)}body:not(.open) #list a>span{padding:0;margin:0}}
 </style>
 <div id="app">
 <nav aria-label="Recipes">
-<h2 id="book">Recipe book</h2>
+<div id="top">
+<h2><a id="book" href="#">Recipe book</a></h2>
+<p id="tag"></p>
 <div id="lang" role="group" aria-label="Language / Idioma" hidden><button type="button" id="l-es" lang="es">Español</button><button type="button" id="l-en" lang="en">English</button></div>
 <input id="q" type="search" placeholder="Search name or ingredient" aria-label="Search recipes" autocomplete="off">
 <p id="count" role="status">Loading recipes…</p>
+</div>
 <ul id="list"></ul>
 </nav>
 <style>
@@ -69,8 +89,8 @@ const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');
 const RESERVED=/^(settings|sidebar|customize|upgrade|downloads|comment-.*|main|list|q|book|lang)$/;
 const T={
-  en:{book:'Recipe book',find:'Search name or ingredient',all:'All recipes',prev:'Previous',next:'Next',clear:'Clear ticks',none:'Nothing matches. Try a single ingredient.',n:k=>`${k} recipe${k>1?'s':''}`,m:(k,n)=>`${k} of ${n} recipes match`},
-  es:{book:'Recetario',find:'Buscar por nombre o ingrediente',all:'Todas las recetas',prev:'Anterior',next:'Siguiente',clear:'Borrar marcas',none:'No hay resultados. Probá con un solo ingrediente.',n:k=>`${k} receta${k>1?'s':''}`,m:(k,n)=>`${k} de ${n} recetas coinciden`}};
+  en:{book:'Recipe book',tag:'Home recipes, in English and Spanish.',find:'Search name or ingredient',all:'All recipes',prev:'Previous',next:'Next',clear:'Clear ticks',none:'Nothing matches. Try a single ingredient.',n:k=>`${k} recipe${k>1?'s':''}`,m:(k,n)=>`${k} of ${n} recipes match`},
+  es:{book:'Recetario',tag:'Recetas caseras, en español e inglés.',find:'Buscar por nombre o ingrediente',all:'Todas las recetas',prev:'Anterior',next:'Siguiente',clear:'Borrar marcas',none:'No hay resultados. Probá con un solo ingrediente.',n:k=>`${k} receta${k>1?'s':''}`,m:(k,n)=>`${k} de ${n} recetas coinciden`}};
 const ING=/^ingredient/i,LOG=/\blog\b|^bit[aá]cora/i;
 const books={};let lang='en',recipes=[],ticks={};
 try{ticks=JSON.parse(localStorage.getItem('recipe-ticks'))||{}}catch(e){}
@@ -144,18 +164,18 @@ const hits=()=>{const w=fold($('q').value).split(/\s+/).filter(Boolean);return r
 const current=()=>recipes.find(r=>r.slug===location.hash.slice(1));
 
 function menu(){
-  const h=hits(),w=fold($('q').value).trim().split(/\s+/).filter(Boolean),c=current()||recipes[0];
+  const h=hits(),w=fold($('q').value).trim().split(/\s+/).filter(Boolean),c=current();
   $('count').textContent=w.length?(h.length?T[lang].m(h.length,recipes.length):T[lang].none):T[lang].n(recipes.length);
   $('list').innerHTML=h.map(r=>{
     const f=w.length&&!w.every(x=>fold(r.title).includes(x))&&r.ing.find(t=>w.some(x=>fold(t).includes(x)));
-    return `<li><a href="#${r.slug}"${r===c?' aria-current="page"':''}>${pan(r)}<span><b>${esc(r.title)}</b><small>${esc(f||r.status)}</small></span></a></li>`}).join('');
+    return `<li><a href="#${r.slug}"${r===c?' aria-current="page"':''}>${pan(r)}<span><b>${esc(r.title)}</b><small>${esc(f||r.status||r.intro[0]?.t||'')}</small></span></a></li>`}).join('');
 }
 
 function show(move){
-  const picked=current(),r=picked||recipes[0];
+  const picked=current(),r=picked;
   document.body.classList.toggle('open',!!picked);
   menu();
-  if(!r){$('main').innerHTML='';return}
+  if(!r){$('main').innerHTML='';if(move)scrollTo(0,0);return}
   const ing=r.secs.filter(s=>ING.test(s.h)),log=r.secs.filter(s=>LOG.test(s.h)),rest=r.secs.filter(s=>!ing.includes(s)&&!log.includes(s));
   const i=recipes.indexOf(r),p=recipes[i-1],n=recipes[i+1];
   $('main').innerHTML=`<header id="hero">${books.en&&books.es?`<button type="button" id="swap" lang="${lang==='es'?'en':'es'}">${lang==='es'?'English':'Español'}</button>`:''}<a id="back" href="#">${T[lang].all}</a><div><div><h1>${esc(r.title)}</h1>${r.intro.map(x=>`<p>${inline(x.t)}</p>`).join('')}${r.status?`<p><strong>${esc(r.status)}</strong></p>`:''}</div>${pan(r)}</div></header>
@@ -166,7 +186,7 @@ ${log.length?`<div class="log">${log.map(s=>section(s,r)).join('')}</div>`:''}
 }
 
 function setLang(l){
-  lang=l;recipes=books[l];document.documentElement.lang=l;document.title=$('book').textContent=T[l].book;
+  lang=l;recipes=books[l];document.documentElement.lang=l;document.title=$('book').textContent=T[l].book;$('tag').textContent=T[l].tag;
   $('q').placeholder=T[l].find;$('q').setAttribute('aria-label',T[l].find);
   for(const x of['es','en'])$('l-'+x).setAttribute('aria-pressed',x===l);
 }
