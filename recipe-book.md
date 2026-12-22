@@ -1,6 +1,6 @@
 # Recipe book
 
-One entry per recipe: current version, then a run log with what happened and what to change.
+One entry per recipe. Ingredients and Method always hold the current version; everything after them is notes.
 
 | Recipe | Status |
 |---|---|
@@ -17,30 +17,42 @@ Serves 2. Usual version uses chorizo; this one uses up Serrano.
 **Ingredients**
 
 - 71 g day-old ciabatta, torn
+- 1-2 tbsp water
+- 6-8 cocktail tomatoes, whole and dried well
+- 2 garlic cloves, lightly crushed
+- About 2 tbsp olive oil
+- Paprika and piment d'Espelette, to taste
 - 2 eggs
 - 70 g Serrano (total)
 - 70 g queso fresco (total)
-- Paprika and piment d'Espelette
-- About 2 tbsp oil (original plan: neutral; suggested: olive)
-- Suggested additions: 2 garlic cloves, a few drops of sherry vinegar or some tomato
 
-**Original plan**
+**Method**
+
+1. Sprinkle the bread with the water and rest 10 minutes.
+2. Sear the tomatoes on high heat in a thin film of the oil for 2-4 minutes, until blistered. Take them out and wipe the pan.
+3. Lower the heat. Gently fry the garlic in most of the remaining oil, then remove it.
+4. Toast the bread in that oil over medium heat until the edges are crisp.
+5. Lower the heat, add a little oil and the spices, and toss 20-30 seconds.
+6. Clear gaps in the bread, oil them and fry the eggs there.
+7. Plate with the tomatoes, raw Serrano and queso fresco. Don't add salt.
+
+**Why it works**
+
+- Paprika scorches in seconds and turns bitter, so the spices go in after the bread has toasted.
+- Tomatoes release water when they burst. Searing them on their own keeps the bread crisp.
+- Olive oil and garlic replace flavor that chorizo would have given.
+- Dampening the bread gives crisp edges and a tender center.
+
+**Nutrition**
+
+Per plate (estimate): ~475 kcal, 27 g protein, 32 g fat, 20 g carbs, 1,200 mg sodium. The tomatoes add very little.
+
+**Original version**
 
 1. Bloom paprika and Espelette in neutral oil.
 2. Fry the ciabatta in that oil.
 3. Fry the eggs in gaps between the bread.
 4. Plate with the Serrano and queso fresco.
-
-**Suggested method (untested)**
-
-1. Sprinkle the bread with 1-2 tbsp water and rest 10 minutes.
-2. Gently fry the garlic in olive oil, then remove it. Optionally crisp a slice or two of Serrano.
-3. Toast the bread until the edges are crisp.
-4. Lower the heat, add a little oil and the spices, and toss 20-30 seconds. Spices go in late so they don't scorch.
-5. Oil the gaps and fry the eggs there.
-6. Plate with the raw Serrano, the queso fresco and something acidic. No added salt.
-
-**Per plate (estimate):** ~475 kcal, 27 g protein, 32 g fat, 20 g carbs, 1,200 mg sodium.
 
 **Run log**
 
@@ -76,7 +88,14 @@ Serves 2. Good weeknight dinner.
 5. Off the heat, pour in the coconut milk and tilt the pot to spread it. Cover 3 minutes and don't let it boil. Check that the fish is opaque at the bone before serving.
 6. Add lime and cilantro. Taste for salt. Optional: a small raw dendê drizzle.
 
-**Per serving (estimate, without rice):** ~480 kcal, 23 g protein, 39 g fat. That estimate appears to assume 100 ml coconut milk in total; with 200 ml, expect roughly 100 kcal more.
+**Why it works**
+
+- Steaming the mackerel instead of frying it keeps the flavor mild.
+- Coconut milk can split if it boils, so it goes in off the heat.
+
+**Nutrition**
+
+Per serving (estimate, without rice): ~480 kcal, 23 g protein, 39 g fat. That estimate appears to assume 100 ml coconut milk in total; with 200 ml, expect roughly 100 kcal more.
 
 **Run log**
 
@@ -122,9 +141,19 @@ Serves 4, about 20 balls.
 6. Roast about 20 minutes, turning once.
 7. Mix the glaze with the remaining oil, brush it on, and roast 5 more minutes. Finish with the remaining herbs.
 
-**Fixes:** too soft, add breadcrumbs. Cracking, add a splash of water or the egg.
+**Why it works**
 
-**Per portion (estimate):** ~410 kcal, 16 g protein, 53 g carbs (7 g fiber), 15 g fat.
+- Lentil starch sets as it cools, and that holds the balls together. Extra water stops it from setting.
+- The honey in the glaze burns quickly at 220 °C, so it goes on for the last minutes only.
+
+**Fixes**
+
+- Too soft: add breadcrumbs.
+- Cracking: add a splash of water or the egg.
+
+**Nutrition**
+
+Per portion (estimate): ~410 kcal, 16 g protein, 53 g carbs (7 g fiber), 15 g fat.
 
 **Run log**
 

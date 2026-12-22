@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recipe book</title>
-<meta name="claude:search" content="A personal recipe book website built from one Markdown file. Each recipe gets its own page with ingredients to tick off, numbered steps and a run log of past attempts. A searchable menu finds recipes by name, ingredient or any word. White and cobalt enamelware look with a drawn pan for every recipe. Also: cookbook, recipe log, cooking journal.">
+<meta name="claude:search" content="A personal recipe book website built from one Markdown file. Each recipe gets its own page with ingredients to tick off, numbered steps and a run log of past attempts, and a switch to a simple view with only the current recipe. A searchable menu finds recipes by name, ingredient or any word. White and cobalt enamelware look with a drawn pan for every recipe. Also: cookbook, recipe log, cooking journal.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Figtree:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1430);--ink:light-dark(#141a3a,#eef0fb);--soft:light-dark(#555d80,#b3bbdd);--line:light-dark(#d5daee,#2c3664);--blue:light-dark(#1f3fae,#2946b8);--link:light-dark(#1f3fae,#a9bcff);--red:light-dark(#c9301c,#ff8a75);--log:light-dark(#ffe9a8,#3a3212)}
@@ -55,6 +55,8 @@ ol li::before{content:counter(n);font:700 24px/1.1 Gabarito,sans-serif;color:var
 .note{border-top:1px solid var(--line);padding-top:14px;margin:20px 0 0}
 .log{background:var(--log);padding:clamp(24px,4vw,44px) clamp(16px,4vw,56px)}.log ul{margin:0;padding-left:20px;max-width:68ch}.log li{margin:8px 0}
 #pager{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding:24px clamp(16px,4vw,56px) 40px}#pager a{min-height:44px;font-weight:600}
+#mode{display:inline-flex;margin-top:22px;border:2px solid #fff;border-radius:24px;overflow:hidden}#mode button{border:0;border-radius:0;color:#fff;min-height:44px}#mode button[aria-pressed=true]{background:#fff;color:#1f3fae}#mode button:focus-visible{outline-offset:-5px;outline-color:currentColor}
+.simple #hero{padding-block:16px 24px}.simple #hero>div{grid-template-columns:minmax(0,1fr)}.simple #hero h1{font-size:clamp(28px,3.6vw,40px)}.simple .cols{font-size:19px}
 @media(max-width:699px){#back{display:inline-flex}}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#hero>div{grid-template-columns:minmax(0,1fr)}#hero svg{max-width:240px;order:-1}}
@@ -68,7 +70,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');
 const RESERVED=/^(settings|sidebar|customize|upgrade|downloads|comment-.*|main|list|q)$/;
-let recipes=[],ticks={},own=null;
+let recipes=[],ticks={},own=null,simple=/[?&]simple\b/.test(location.search);
+try{if(!simple)simple=localStorage.getItem('recipe-view')==='simple'}catch(e){}
 try{ticks=JSON.parse(localStorage.getItem('recipe-ticks'))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('recipe-ticks',JSON.stringify(ticks))}catch(e){}};
 
@@ -151,10 +154,14 @@ function show(move){
   menu();
   if(!r){$('main').innerHTML='';return}
   const ing=r.secs.filter(s=>/ingredient/i.test(s.h)),log=r.secs.filter(s=>/\blog\b/i.test(s.h)),rest=r.secs.filter(s=>!ing.includes(s)&&!log.includes(s));
+  const steps=rest.filter(s=>/^(method|steps|instructions|preparation)/i.test(s.h));
+  const lean=simple&&steps.length>0,main=lean?steps:rest,yields=(r.intro[0]?.t.match(/^(serves|makes)[^.]*\./i)||[])[0];
+  const intro=lean?(yields?[{t:yields}]:[]):r.intro;
+  document.body.classList.toggle('simple',lean);
   const i=recipes.indexOf(r),p=recipes[i-1],n=recipes[i+1];
-  $('main').innerHTML=`<header id="hero"><a id="back" href="#">All recipes</a><div><div><h1>${esc(r.title)}</h1>${r.intro.map(x=>`<p>${inline(x.t)}</p>`).join('')}${r.status?`<p><strong>${esc(r.status)}</strong></p>`:''}</div>${pan(r)}</div></header>
-<div class="cols"><div>${ing.map(s=>section(s,r)).join('')}${ing.length?'<button id="clear" type="button">Clear ticks</button>':''}</div><div>${rest.map(s=>section(s,r)).join('')}</div></div>
-${log.length?`<div class="log">${log.map(s=>section(s,r)).join('')}</div>`:''}
+  $('main').innerHTML=`<header id="hero"><a id="back" href="#">All recipes</a><div><div><h1>${esc(r.title)}</h1>${intro.map(x=>`<p>${inline(x.t)}</p>`).join('')}${r.status&&!lean?`<p><strong>${esc(r.status)}</strong></p>`:''}${steps.length?`<div id="mode" role="group" aria-label="View"><button type="button" id="v-simple" aria-pressed="${lean}">Just the recipe</button><button type="button" id="v-full" aria-pressed="${!lean}">Full notes</button></div>`:''}</div>${lean?'':pan(r)}</div></header>
+<div class="cols"><div>${ing.map(s=>section(s,r)).join('')}${ing.length?'<button id="clear" type="button">Clear ticks</button>':''}</div><div>${main.map(s=>section(s,r)).join('')}</div></div>
+${log.length&&!lean?`<div class="log">${log.map(s=>section(s,r)).join('')}</div>`:''}
 <div id="pager">${p?`<a href="#${p.slug}">Previous: ${esc(p.title)}</a>`:'<span></span>'}${n?`<a href="#${n.slug}">Next: ${esc(n.title)}</a>`:''}</div>`;
   if(move){scrollTo(0,0);if(picked)$('main').focus({preventScroll:true})}
 }
@@ -164,6 +171,7 @@ function load(md,label){recipes=parse(md);$('src').textContent=label;show()}
 $('main').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)ticks[k]=1;else delete ticks[k];save()});
 $('main').addEventListener('click',e=>{
   if(e.target.id==='clear'){document.querySelectorAll('.tick input').forEach(x=>{x.checked=false;delete ticks[x.dataset.k]});save()}
+  if(/^v-(simple|full)$/.test(e.target.id)){const id=e.target.id;simple=id==='v-simple';try{localStorage.setItem('recipe-view',simple?'simple':'full')}catch(x){}show();$(id).focus({preventScroll:true})}
   if(e.target.id==='back'){e.preventDefault();location.hash=''}
 });
 $('q').addEventListener('input',menu);
